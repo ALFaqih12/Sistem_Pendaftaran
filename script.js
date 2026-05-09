@@ -23,6 +23,8 @@ let pendaftarData = [];
             // Collect Form Values
             const no = document.getElementById('inputNoData').value;
             const kode = document.getElementById('inputKode').value;
+            // Ambil info lokasi & bulan dari kode
+            const infoKode = getInfoKodePendaftaran(kode);
             const nama = document.getElementById('inputNama').value;
             const gender = document.querySelector('input[name="gender"]:checked').value;
             const pekerjaan = document.getElementById('inputPekerjaan').value;
@@ -51,9 +53,23 @@ let pendaftarData = [];
 
             // Create Participant Object
             const participant = {
-                no, kode, nama, gender, tempatLahir, mtk, english, umum, 
-                rata: rataRata, 
-                status, 
+                no,
+                kode,
+                nama,
+                gender,
+                pekerjaan,
+                tempatLahir,
+                tanggalLahir,
+
+                lokasiTes: infoKode.lokasiTes,
+                bulanTes: infoKode.bulanTes,
+
+                mtk,
+                english,
+                umum,
+
+                rata: rataRata,
+                status,
                 statusClass
             };
 
@@ -75,25 +91,66 @@ let pendaftarData = [];
 
         // 6. Function to Render Table
         function renderTable() {
+
             if (pendaftarData.length === 0) {
-                dataTableBody.innerHTML = `<tr><td colspan="10" style="text-align: center; padding: 40px; color: var(--on-surface-variant);">Belum ada data pendaftar.</td></tr>`;
+
+                dataTableBody.innerHTML = `
+                <tr>
+                    <td colspan="14" style="text-align:center; padding:40px; color: var(--on-surface-variant);">
+                        Belum ada data pendaftar.
+                    </td>
+                </tr>
+                `;
+
                 return;
             }
 
-            // Map data to table rows
             dataTableBody.innerHTML = pendaftarData.map(p => `
+
                 <tr>
+
                     <td>${p.no}</td>
-                    <td style="font-weight: 600; color: var(--primary);">${p.kode}</td>
-                    <td style="font-weight: 600;">${p.nama}</td>
-                    <td>${p.gender === 'Laki-Laki' ? 'L' : 'P'}</td>
+
+                    <td style="font-weight:600; color: var(--primary);">
+                        ${p.kode}
+                    </td>
+
+                    <td style="font-weight:600;">
+                        ${p.nama}
+                    </td>
+
+                    <td>
+                        ${p.gender === 'Laki-Laki' ? 'L' : 'P'}
+                    </td>
+
                     <td>${p.tempatLahir}</td>
+
+                    <td>${p.tanggalLahir}</td>
+
+                    <td>${p.pekerjaan}</td>
+
+                    <td>${p.lokasiTes}</td>
+
+                    <td>${p.bulanTes}</td>
+
                     <td>${p.mtk}</td>
+
                     <td>${p.english}</td>
+
                     <td>${p.umum}</td>
-                    <td style="font-weight: 700;">${p.rata}</td>
-                    <td><span class="${p.statusClass}">${p.status}</span></td>
+
+                    <td style="font-weight:700;">
+                        ${p.rata}
+                    </td>
+
+                    <td>
+                        <span class="${p.statusClass}">
+                            ${p.status}
+                        </span>
+                    </td>
+
                 </tr>
+
             `).join('');
         }
 
@@ -108,4 +165,55 @@ let pendaftarData = [];
             statLulus.innerText = lulus;
             statCadangan.innerText = cadangan;
             statGagal.innerText = gagal;
+        }
+
+
+        function getInfoKodePendaftaran(kode) {
+
+            // Karakter pertama
+            const lokasiCode = kode.charAt(0).toUpperCase();
+
+            // Karakter terakhir
+            const bulanCode = kode.charAt(kode.length - 1);
+
+            // Lokasi tes
+            let lokasiTes = "";
+
+            switch(lokasiCode) {
+
+                case "A":
+                    lokasiTes = "Gedung A";
+                    break;
+
+                case "B":
+                    lokasiTes = "Gedung B";
+                    break;
+
+                case "V":
+                    lokasiTes = "Viktor";
+                    break;
+
+                default:
+                    lokasiTes = "Tidak Diketahui";
+            }
+
+            // Bulan tes
+            const bulanList = {
+                "1": "Januari",
+                "2": "Februari",
+                "3": "Maret",
+                "4": "April",
+                "5": "Mei",
+                "6": "Juni",
+                "7": "Juli",
+                "8": "Agustus",
+                "9": "September"
+            };
+
+            const bulanTes = bulanList[bulanCode] || "Tidak Diketahui";
+
+            return {
+                lokasiTes,
+                bulanTes
+            };
         }
