@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sistem Pendaftaran Peserta Tes</title>
+<!-- Google Fonts & Icons -->
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body>
+<!-- Header Navigation -->
+<header>
+<div class="header-content">
+<div class="logo">Pendaftaran Peserta</div>
+<nav>
+<a class="active" href="#">Registrasi</a>
+<a href="#dashboard">Dashboard</a>
+<a href="#statistics">Statistik</a>
+</nav>
+</div>
+</header>
+<main>
+<!-- Form Section -->
+<section class="registration-section" id="registration">
+<div class="section-intro">
+<h2>INPUT PENDAFTARAN</h2>
+<p>Silakan lengkapi formulir pendaftaran peserta tes di bawah ini dengan data yang valid dan akurat.</p>
+<img alt="Office setup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoKT2eRD1z2fOwSQfzdy9X1MX-FQcI_wUUasbwkDy8DFgQebBkDTgzK1S8LfVkCFBGqLSprBGJ9553Q53p9wpWJr_2PKh6dWnuYpznozD1WuilqpZHiFyWiICxwjoibBoCzepnpAwmcHd7gpOSia5INrhIALwphxH1x8EF5uLdMEH3NfSF7dfPO2IJuat9RFfUzxEDodMYtAcliFlzT5sibH0IwN5y41zhkHxwmrVaT7K3u3XSm6bLMvUeHQaqqmikhRsfUw79qI18"/>
+</div>
+<div class="form-card">
+<form id="registrationForm">
+<div class="form-grid">
+<div class="form-group">
+<label>Nomor Urut / Data</label>
+<input id="inputNoData" placeholder="Contoh: 1" required="" type="number"/>
+</div>
+<div class="form-group">
+<label>Kode Pendaftaran</label>
+<input id="inputKode" placeholder="REG-001" required="" type="text"/>
+</div>
+</div>
+<div class="form-group">
+<label>Nama Lengkap</label>
+<input id="inputNama" placeholder="Masukkan nama sesuai identitas" required="" type="text"/>
+</div>
+<div class="form-grid">
+<div class="form-group">
+<label>Jenis Kelamin</label>
+<div class="radio-group">
+<label class="radio-item"><input checked="" name="gender" type="radio" value="Laki-Laki"/> <span>Laki-Laki</span></label>
+<label class="radio-item"><input name="gender" type="radio" value="Perempuan"/> <span>Perempuan</span></label>
+</div>
+</div>
+<div class="form-group">
+<label>Pekerjaan Orang Tua</label>
+<select id="inputPekerjaan" required="">
+<option disabled="" selected="" value="">Pilih Pekerjaan</option>
+<option value="PNS">PNS</option>
+<option value="Wiraswasta">Wiraswasta</option>
+<option value="Petani">Petani</option>
+<option value="Guru">Guru</option>
+<option value="Pedagang">Pedagang</option>
+<option value="Lainnya">Lainnya</option>
+</select>
+</div>
+</div>
+<div class="form-grid">
+<div class="form-group">
+<label>Tempat Lahir</label>
+<input id="inputTempatLahir" placeholder="Kota" required="" type="text"/>
+</div>
+<div class="form-group">
+<label>Tanggal Lahir</label>
+<input id="inputTanggalLahir" required="" type="date"/>
+</div>
+</div>
+<div class="section-divider">
+<h3>Nilai Tes</h3>
+<div class="form-grid" style="grid-template-columns: repeat(3, 1fr);">
+<div class="form-group">
+<label>Matematika</label>
+<input id="nilaiMTK" max="100" min="0" placeholder="0-100" required="" type="number"/>
+</div>
+<div class="form-group">
+<label>Bahasa Inggris</label>
+<input id="nilaiEnglish" max="100" min="0" placeholder="0-100" required="" type="number"/>
+</div>
+<div class="form-group">
+<label>Pengetahuan Umum</label>
+<input id="nilaiUmum" max="100" min="0" placeholder="0-100" required="" type="number"/>
+</div>
+</div>
+</div>
+<div class="button-group">
+<button class="btn btn-primary" type="submit">Simpan Data</button>
+<button class="btn btn-outline-error" id="btnReset" type="button">Reset Form</button>
+</div>
+</form>
+</div>
+</section>
+<!-- Dashboard Section -->
+<section id="dashboard">
+<div class="dashboard-header">
+<div>
+<h2>Dashboard Data Pendaftar</h2>
+<p style="color: var(--on-surface-variant); font-size: 14px;">Monitoring real-time status kelulusan peserta tes.</p>
+</div>
+<div class="date-badge">
+<span class="material-symbols-outlined" style="font-size: 18px; color: var(--primary);">calendar_today</span>
+<span id="currentDateDisplay">Oktober 2024</span>
+</div>
+</div>
+<div class="table-container">
+<div class="table-responsive">
+<table id="dataTable">
+<thead>
+<tr>
+<th>No</th>
+<th>Kode</th>
+<th>Nama Pendaftar</th>
+<th>L/P</th>
+<th>Lahir</th>
+<th>MTK</th>
+<th>ING</th>
+<th>UMUM</th>
+<th>Rata-rata</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody id="dataTableBody">
+<tr>
+<td colspan="10" style="text-align: center; padding: 40px; color: var(--on-surface-variant);">Belum ada data pendaftar.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Statistics Section -->
+<section id="statistics">
+<h3 style="margin-bottom: 16px; font-size: 24px;">Statistik Pendaftaran</h3>
+<div class="stats-grid">
+<!-- Total -->
+<div class="stat-card">
+<p class="stat-label">Jumlah Pendaftar</p>
+<div class="stat-content">
+<span class="stat-value" id="statTotal">0</span>
+<span class="material-symbols-outlined" style="color: var(--primary);">group</span>
+</div>
+</div>
+<!-- Lulus -->
+<div class="stat-card" style="background-color: rgba(0, 104, 95, 0.05);">
+<p class="stat-label" style="color: var(--primary);">Lulus</p>
+<div class="stat-content">
+<span class="stat-value" id="statLulus" style="color: var(--primary);">0</span>
+<span class="material-symbols-outlined" style="color: var(--primary);">check_circle</span>
+</div>
+</div>
+<!-- Cadangan -->
+<div class="stat-card" style="background-color: rgba(70, 72, 212, 0.05);">
+<p class="stat-label" style="color: var(--secondary);">Cadangan</p>
+<div class="stat-content">
+<span class="stat-value" id="statCadangan" style="color: var(--secondary);">0</span>
+<span class="material-symbols-outlined" style="color: var(--secondary);">pending</span>
+</div>
+</div>
+<!-- Tidak Lulus -->
+<div class="stat-card" style="background-color: rgba(186, 26, 26, 0.05);">
+<p class="stat-label" style="color: var(--error);">Tidak Lulus</p>
+<div class="stat-content">
+<span class="stat-value" id="statGagal" style="color: var(--error);">0</span>
+<span class="material-symbols-outlined" style="color: var(--error);">cancel</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Section -->
+<footer>
+<div>
+<p style="font-weight: 600; color: var(--secondary); margin-bottom: 4px;">Created by Ahmad AlFaqih</p>
+<p style="font-size: 14px; color: var(--on-surface-variant);">© 2026 All rights reserved.</p>
+</div>
+<div class="footer-links">
+<a href="https://github.com/ALFaqih12" target="_blank">Github</a>
+<a href="https://instagram.com/ahmad.al.faqih" target="_blank">Instagram</a>
+<a href="https://www.linkedin.com/in/ahmad-al-faqih-557214221" target="_blank">Linkedln</a>
+</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
